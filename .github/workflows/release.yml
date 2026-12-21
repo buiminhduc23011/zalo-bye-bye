@@ -1,0 +1,24 @@
+name: Package Chrome extension
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$GITHUB_REF_NAME" = "v$(jq -r .version extension/manifest.json)"
+          git archive --format=zip --output=zalo-bye-bye.zip HEAD extension
+          unzip -t zalo-bye-bye.zip
+          gh release create "$GITHUB_REF_NAME" zalo-bye-bye.zip --verify-tag \
+            --title "Zalo Bye Bye $GITHUB_REF_NAME" \
+            --notes "Tải zalo-bye-bye.zip, giải nén rồi chọn thư mục extension trong chrome://extensions/. [Hướng dẫn cài đặt và sử dụng](https://github.com/$GITHUB_REPOSITORY#readme)."

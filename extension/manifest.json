@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Zalo Bye Bye",
+  "description": "Lọc tên nhóm bằng từ khóa và kiểm tra tùy chọn rời nhóm trong im lặng.",
+  "version": "0.1.7",
+  "permissions": ["activeTab", "scripting"],
+  "icons": {
+    "16": "icons/dbi-16.png",
+    "32": "icons/dbi-32.png",
+    "48": "icons/dbi-48.png",
+    "128": "icons/dbi-128.png"
+  },
+  "action": {
+    "default_title": "Mở Zalo Bye Bye",
+    "default_icon": {
+      "16": "icons/dbi-16.png",
+      "32": "icons/dbi-32.png",
+      "48": "icons/dbi-48.png",
+      "128": "icons/dbi-128.png"
+    }
+  },
+  "background": {"service_worker": "worker.js"}
+}
